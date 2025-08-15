@@ -3,131 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HANNI AI | Enterprise-Grade Business Automation</title>
-    <meta name="description" content="AI-powered automation platform for scaling businesses. 98% customer satisfaction. 24/7 support.">
+    <title>Growzio Store - Premium Apps & Services</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
+        /* Base Styles */
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #f59e0b;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --gray: #94a3b8;
-            --gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            --primary-color: #000000;
+            --secondary-color: #FF0000;
+            --accent-color: #1A0000;
+            --text-color: #FFFFFF;
+            --text-secondary: #CCCCCC;
+            --dark-bg: #0A0A0A;
+            --light-bg: #1A1A1A;
+            --neon-glow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.6), 0 0 30px rgba(255, 0, 0, 0.4);
+            --offer-color: #FFD700;
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            overflow-x: hidden;
-            line-height: 1.6;
         }
 
-        /* Navigation */
-        nav {
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-top: 120px; /* Add padding to body to account for fixed header */
+        }
+
+        /* Header Styles */
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 5%;
+            padding: 15px 50px;
+            background-color: rgba(0, 0, 0, 0.9);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            background-color: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
-        nav.scrolled {
-            padding: 1rem 5%;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
+        .logo-container {
             display: flex;
             align-items: center;
         }
 
-        .logo span {
-            color: var(--secondary);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 500;
-            transition: all 0.3s ease;
+        .neon-logo {
             position: relative;
         }
 
-        .nav-links a::after {
+        .neon-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            }
+            to {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .neon-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            animation: borderPulse 2s infinite alternate;
+        }
+
+        @keyframes borderPulse {
+            0% {
+                border-color: rgba(255, 255, 255, 0.2);
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+            }
+            100% {
+                border-color: rgba(255, 255, 255, 0.4);
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .logo-subtext {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            margin-left: 10px;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--primary);
+            background-color: var(--secondary-color);
             transition: width 0.3s ease;
         }
 
-        .nav-links a:hover::after {
+        .main-nav a:hover::after {
             width: 100%;
         }
 
-        .cta-button {
-            background: var(--gradient);
-            color: white;
-            padding: 0.7rem 1.8rem;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-            text-decoration: none;
+        .main-nav a.active {
+            color: var(--secondary-color);
         }
 
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        .main-nav a.active::after {
+            width: 100%;
         }
 
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 5px 10px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            padding: 5px;
+            width: 150px;
+            outline: none;
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
             cursor: pointer;
-            color: var(--dark);
+        }
+
+        .search-box button:hover {
+            color: var(--secondary-color);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            color: var(--secondary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.8);
         }
 
         /* Hero Section */
         .hero {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 12rem 5% 8rem;
+            min-height: 100vh;
+            padding: 0 50px;
+            background: linear-gradient(to right, var(--primary-color) 50%, rgba(0, 0, 0, 0.7));
             position: relative;
             overflow: hidden;
-            background: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
-            background-attachment: fixed;
-            color: white;
         }
 
         .hero::before {
@@ -137,1279 +227,2699 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.8);
-            z-index: 0;
+            background: radial-gradient(circle at 70% 50%, rgba(255, 0, 0, 0.1), transparent 70%);
+            z-index: -1;
         }
 
         .hero-content {
-            max-width: 600px;
-            position: relative;
+            flex: 1;
+            padding-right: 50px;
             z-index: 1;
         }
 
-        .hero h1 {
+        .hero-title {
             font-size: 3.5rem;
+            margin-bottom: 20px;
             line-height: 1.2;
-            margin-bottom: 1.5rem;
+            text-transform: uppercase;
         }
 
-        .hero p {
+        .hero-title span {
+            color: var(--secondary-color);
+            text-shadow: var(--neon-glow);
+        }
+
+        .hero-subtitle {
             font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.9;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.6;
         }
 
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .secondary-button {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-            padding: 0.7rem 1.8rem;
-            border-radius: 50px;
-            font-weight: 600;
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             transition: all 0.3s ease;
-            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
         }
 
-        .secondary-button:hover {
-            background: rgba(255, 255, 255, 0.1);
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: #E60000;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--secondary-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        .btn-explore {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            box-shadow: var(--neon-glow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-explore:hover {
+            background-color: #E60000;
             transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
         }
 
         .hero-image {
-            position: relative;
-            width: 50%;
-            z-index: 1;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* Clients Section */
-        .clients {
-            padding: 4rem 5%;
-            background: white;
-            text-align: center;
-        }
-
-        .clients h2 {
-            font-size: 1.2rem;
-            color: var(--gray);
-            margin-bottom: 2rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .client-logos {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 3rem;
-            align-items: center;
-            opacity: 0.7;
-        }
-
-        .client-logos img {
-            height: 40px;
-            filter: grayscale(100%);
-            transition: all 0.3s ease;
-        }
-
-        .client-logos img:hover {
-            filter: grayscale(0%);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 6rem 5%;
-            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .section-header h2 {
-            font-size: 2.8rem;
-            margin-bottom: 1.5rem;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-        }
-
-        .section-header p {
-            color: var(--gray);
-            font-size: 1.1rem;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .feature-card {
-            background: white;
-            border-radius: 12px;
-            padding: 2.5rem;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(0, 0, 0, 0.03);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-icon {
-            width: 70px;
-            height: 70px;
-            background: rgba(37, 99, 235, 0.1);
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 2rem;
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .feature-card p {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-link {
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .feature-link:hover {
-            gap: 1rem;
-        }
-
-        /* Demo Section */
-        .demo {
-            padding: 6rem 5%;
-            background: white;
-            position: relative;
-        }
-
-        .demo-container {
-            display: flex;
-            align-items: center;
-            gap: 5rem;
-        }
-
-        .demo-content {
-            flex: 1;
-        }
-
-        .demo-image {
             flex: 1;
             position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            height: 500px;
         }
 
-        .demo-image img {
-            width: 100%;
-            display: block;
-        }
-
-        .play-button {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80px;
-            height: 80px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .play-button:hover {
-            transform: translate(-50%, -50%) scale(1.1);
-        }
-
-        .play-button i {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-left: 5px;
-        }
-
-        /* Stats Section */
-        .stats {
-            padding: 6rem 5%;
-            background: var(--gradient);
-            color: white;
-            text-align: center;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
-        }
-
-        .stat-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2.5rem;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .stat-item h3 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-item p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        /* Pricing Section */
-        .pricing {
-            padding: 6rem 5%;
-            background: linear-gradient(to bottom, #f1f5f9, #e2e8f0);
-        }
-
-        .pricing-toggle {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 3rem;
-        }
-
-        .toggle-container {
-            background: white;
-            padding: 5px;
-            border-radius: 50px;
-            display: flex;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .toggle-option {
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .toggle-option.active {
-            background: var(--gradient);
-            color: white;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .pricing-card {
-            background: white;
-            border-radius: 12px;
-            padding: 3rem;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pricing-card.popular {
-            border: 2px solid var(--primary);
-        }
-
-        .popular-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--gradient);
-            color: white;
-            padding: 0.3rem 1rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .pricing-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .price {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .price span {
-            font-size: 1rem;
-            color: var(--gray);
-            font-weight: 400;
-        }
-
-        .pricing-features {
-            margin-bottom: 2.5rem;
-        }
-
-        .pricing-features li {
-            list-style: none;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .pricing-features li i {
-            color: var(--primary);
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: 6rem 5%;
-            background: white;
-        }
-
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .testimonial-card {
-            background: white;
-            border-radius: 12px;
-            padding: 2.5rem;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(0, 0, 0, 0.03);
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .testimonial-content {
-            font-style: italic;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .testimonial-content::before {
-            content: '"';
-            position: absolute;
-            top: -20px;
-            left: -10px;
-            font-size: 5rem;
-            color: rgba(37, 99, 235, 0.1);
-            z-index: 0;
-            font-family: serif;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .author-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            overflow: hidden;
-        }
-
-        .author-avatar img {
+        .hero-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 0, 0, 0.3);
         }
 
-        .author-info h4 {
-            font-weight: 600;
-            margin-bottom: 0.3rem;
+        .glow-effect {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: calc(100% + 40px);
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            animation: pulse 2s infinite alternate;
+            z-index: -1;
         }
 
-        .author-info p {
-            color: var(--gray);
-            font-size: 0.9rem;
+        @keyframes pulse {
+            0% {
+                opacity: 0.3;
+                box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            }
+            100% {
+                opacity: 0.7;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+            }
         }
 
-        /* CTA Section */
-        .cta {
-            padding: 8rem 5%;
-            background: var(--gradient);
+        /* Categories Section */
+        .categories {
+            padding: 100px 50px;
+            background-color: var(--dark-bg);
+            position: relative;
+        }
+
+        /* Offer Banner - Moved to categories section */
+        .offer-banner {
+            background: linear-gradient(90deg, #FF0000, #FF4500, #FF0000);
+            background-size: 200% auto;
             color: white;
             text-align: center;
+            padding: 10px 0;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            width: 100%;
+            animation: gradient 3s linear infinite;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid var(--offer-color);
+            margin-bottom: 30px;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 100% center; }
+        }
+
+        .offer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .offer-tag {
+            background-color: var(--offer-color);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        .offer-text {
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .countdown {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .countdown-item {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 5px 10px;
+            border-radius: 5px;
+            min-width: 40px;
+            text-align: center;
+            border: 1px solid var(--offer-color);
+        }
+
+        .countdown-separator {
+            font-size: 1.2rem;
+            color: var(--offer-color);
+        }
+
+        /* Add these styles for the original price display */
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        .discounted-price {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .discount-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--secondary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .category-card {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .category-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-category {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--secondary-color);
+            align-self: flex-start;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-category:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Premium Apps Section */
+        .premium-apps {
+            padding: 100px 50px;
+            background-color: var(--dark-bg);
+        }
+        
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .app-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+        
+        .app-image {
+            height: 100px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .app-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        
+        .app-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .price-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+        
+        .discounted-price {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+        
+        .discount-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .btn-add-to-cart-app {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+            width: 100%;
+        }
+        
+        .btn-add-to-cart-app:hover {
+            background-color: #E60000;
+        }
+
+        /* Tools Section */
+        .tools {
+            padding: 100px 50px;
+            background-color: var(--primary-color);
+        }
+
+        /* VPNs Section */
+        .vpns {
+            padding: 100px 50px;
+            background-color: var(--dark-bg);
+        }
+
+        /* IPTV Section */
+        .iptv {
+            padding: 100px 50px;
+            background-color: var(--primary-color);
+        }
+
+        /* Proxies & RDP Section */
+        .proxies-rdp {
+            padding: 100px 50px;
+            background-color: var(--dark-bg);
+        }
+
+        /* TikTok Services Section */
+        .tiktok-services {
+            padding: 100px 50px;
+            background-color: var(--primary-color);
+        }
+
+        /* YouTube Services Section */
+        .youtube-services {
+            padding: 100px 50px;
+            background-color: var(--dark-bg);
+        }
+
+        /* Facebook Services Section */
+        .facebook-services {
+            padding: 100px 50px;
+            background-color: var(--primary-color);
+        }
+
+        /* Instagram Services Section */
+        .instagram-services {
+            padding: 100px 50px;
+            background-color: var(--dark-bg);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 50px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
             position: relative;
             overflow: hidden;
         }
 
-        .cta::before {
+        .newsletter::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://www.transparenttextures.com/patterns/dark-stripes.png');
-            opacity: 0.05;
-            z-index: 1;
+            background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
         }
 
-        .cta-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .cta h2 {
-            font-size: 2.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.9;
-        }
-
-        .cta-form {
-            max-width: 600px;
-            margin: 0 auto;
-            display: flex;
-            gap: 1rem;
-        }
-
-        .cta-form input {
-            flex: 1;
-            padding: 1rem 1.5rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-        }
-
-        .cta-form button {
-            background: var(--dark);
-            color: white;
-            border: none;
-            padding: 0 2.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .cta-form button:hover {
-            background: #0a1424;
-            transform: translateY(-3px);
-        }
-
-        /* FAQ Section */
-        .faq {
-            padding: 6rem 5%;
-            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
-        }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background: white;
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .faq-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .faq-question {
+        .newsletter-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-weight: 600;
-            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
         }
 
-        .faq-answer {
-            margin-top: 1.5rem;
-            color: var(--gray);
-            display: none;
+        .newsletter-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
         }
 
-        .faq-item.active .faq-answer {
-            display: block;
+        .newsletter-content h2 span {
+            color: var(--secondary-color);
+        }
+
+        .newsletter-content p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            padding: 15px 20px;
+            border-radius: 4px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            width: 300px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-subscribe {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 15px 30px;
+            font-size: 1rem;
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-subscribe:hover {
+            background-color: #E60000;
         }
 
         /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 6rem 5% 3rem;
+        .footer {
+            background-color: var(--dark-bg);
+            padding: 80px 50px 30px;
+            border-top: 1px solid rgba(255, 0, 0, 0.1);
         }
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            margin-bottom: 4rem;
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
         }
 
-        .footer-col h3 {
+        .footer-logo {
+            max-width: 300px;
+        }
+
+        .footer-logo .neon-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .links-column h3 {
             font-size: 1.2rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
             position: relative;
-            color: white;
+            padding-bottom: 10px;
         }
 
-        .footer-col h3::after {
+        .links-column h3::after {
             content: '';
             position: absolute;
+            bottom: 0;
             left: 0;
-            bottom: -8px;
             width: 40px;
             height: 2px;
-            background: var(--gradient);
+            background-color: var(--secondary-color);
         }
 
-        .footer-col p {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
+        .links-column ul li {
+            margin-bottom: 10px;
         }
 
-        .footer-col ul {
-            list-style: none;
+        .links-column ul li a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
         }
 
-        .footer-col ul li {
-            margin-bottom: 0.8rem;
+        .links-column ul li a:hover {
+            color: var(--secondary-color);
         }
 
-        .footer-col ul li a {
-            color: var(--gray);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-col ul li a:hover {
-            color: white;
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .social-links {
             display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
+            gap: 15px;
         }
 
         .social-links a {
-            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            transform: translateY(-3px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .copyright p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            border: 1px solid var(--secondary-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-content {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            border: 1px solid var(--secondary-color);
+            box-shadow: var(--neon-glow);
+        }
+
+        .payment-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .payment-tab.active {
+            border-bottom: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .payment-tab:hover {
+            color: var(--secondary-color);
+        }
+
+        .payment-method {
+            display: none;
+        }
+
+        .payment-method.active {
+            display: block;
+        }
+
+        .payment-info {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        .payment-info p {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .payment-info strong {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .payment-qr {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .payment-qr img {
+            max-width: 200px;
+            border-radius: 5px;
+        }
+
+        .payment-instructions {
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .btn-confirm-payment {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-confirm-payment:hover {
+            background-color: #E60000;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            left: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+            z-index: 100;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all 0.3s ease;
         }
 
-        .social-links a:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
         }
 
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 2rem;
-            text-align: center;
-            color: var(--gray);
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background-color: var(--light-bg);
+            z-index: 3000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2500;
+            display: none;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--secondary-color);
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            margin-right: 15px;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-quantity span {
             font-size: 0.9rem;
         }
 
-        /* Responsive Design */
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .remove-item {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .remove-item:hover {
+            color: var(--secondary-color);
+        }
+
+        .empty-cart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .total-amount {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            box-shadow: var(--neon-glow);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-checkout:hover {
+            background-color: #E60000;
+        }
+
+        /* Responsive Styles */
         @media (max-width: 1200px) {
-            .demo-container {
+            .hero {
                 flex-direction: column;
-                gap: 3rem;
+                padding-top: 0;
             }
             
-            .demo-content, .demo-image {
-                width: 100%;
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 50px;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-image {
+                width: 80%;
+            }
+            
+            .newsletter-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .newsletter-form {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header {
+                padding: 15px 30px;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
             }
         }
 
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background: white;
-                padding: 2rem;
-                flex-direction: column;
-                gap: 1.5rem;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu {
-                display: block;
-            }
-
-            .hero {
-                padding: 10rem 5% 6rem;
-                text-align: center;
-                flex-direction: column;
-            }
-
-            .hero-content {
-                margin-bottom: 3rem;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-image {
-                width: 80%;
-            }
-
-            .cta-form {
-                flex-direction: column;
-            }
-
-            .cta-form button {
-                padding: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
+            .hero-title {
                 font-size: 2.5rem;
             }
-
-            .section-header h2 {
-                font-size: 2.2rem;
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .app-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                max-width: 350px;
             }
 
-            .client-logos {
-                gap: 1.5rem;
+            .payment-content {
+                max-width: 90%;
             }
 
-            .client-logos img {
-                height: 30px;
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 30px;
+                left: 30px;
+                font-size: 25px;
             }
+        }
 
-            .features-grid, .pricing-grid, .testimonial-grid {
+        @media (max-width: 576px) {
+            .header {
+                padding: 15px;
+            }
+            
+            .user-actions {
+                gap: 10px;
+            }
+            
+            .search-box {
+                display: none;
+            }
+            
+            .hero {
+                padding: 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .categories, .premium-apps, .tools, .vpns, .iptv, .proxies-rdp, .tiktok-services, .youtube-services, .facebook-services, .instagram-services {
+                padding: 70px 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .newsletter-form input {
+                width: 100%;
+            }
+            
+            .footer {
+                padding: 70px 20px 30px;
+            }
+            
+            .app-grid {
                 grid-template-columns: 1fr;
             }
-        }
 
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+            .whatsapp-float {
+                width: 40px;
+                height: 40px;
+                bottom: 20px;
+                left: 20px;
+                font-size: 20px;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+
+            .offer-content {
+                flex-direction: column;
+                gap: 5px;
             }
         }
 
-        .fade-in {
-            opacity: 0;
-            animation: fadeIn 1s ease forwards;
+        /* Search results dropdown */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--light-bg);
+            border-radius: 0 0 4px 4px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-top: none;
         }
 
-        .delay-1 {
-            animation-delay: 0.2s;
+        .search-results.active {
+            display: block;
         }
 
-        .delay-2 {
-            animation-delay: 0.4s;
+        .search-result-item {
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .delay-3 {
-            animation-delay: 0.6s;
+        .search-result-item:hover {
+            background-color: rgba(255, 0, 0, 0.1);
         }
 
-        /* Scroll Animation */
-        .scroll-animate {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
+        .search-result-item h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
         }
 
-        .scroll-animate.active {
-            opacity: 1;
-            transform: translateY(0);
+        .search-result-item p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="logo">HANNI<span>AI</span></div>
-        <div class="nav-links" id="navLinks">
-            <a href="#features">Features</a>
-            <a href="#solutions">Solutions</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#testimonials">Testimonials</a>
-            <a href="#contact" class="cta-button">Get Started</a>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923295478732" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Top Navigation Bar -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="neon-logo">
+                <span class="neon-text">GROWZIO</span>
+                <span class="neon-border"></span>
+            </div>
+            <span class="logo-subtext">STORE</span>
         </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <i class="fas fa-bars"></i>
+        
+        <nav class="main-nav" style="display: none;">
+            <!-- Navigation menu removed -->
+        </nav>
+        
+        <div class="user-actions">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button id="search-button"><i class="fas fa-search"></i></button>
+                <div class="search-results" id="search-results">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content fade-in">
-            <h1>Enterprise-Grade AI Solutions for Modern Businesses</h1>
-            <p>Accelerate growth with our cutting-edge AI platform trusted by Fortune 500 companies and scaling startups alike.</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="cta-button">Start Free Trial</a>
-                <a href="#demo" class="secondary-button">Watch Demo</a>
-            </div>
+        <div class="hero-content">
+            <h1 class="hero-title">PREMIUM <span>APPS</span> & <span>SERVICES</span></h1>
+            <p class="hero-subtitle">Get premium apps for cybersecurity, design, and entertainment along with powerful services to boost your online presence</p>
+            <button class="btn-explore" id="explore-products-btn">Explore Products <i class="fas fa-arrow-right"></i></button>
         </div>
-        <div class="hero-image fade-in delay-1">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="AI Dashboard">
+        <div class="hero-image">
+            <div class="glow-effect"></div>
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hero Image">
         </div>
     </section>
 
-    <!-- Clients Section -->
-    <section class="clients">
-        <h2>Trusted By Industry Leaders</h2>
-        <div class="client-logos">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" alt="Amazon" style="height: 30px;">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/505px-Apple_logo_black.svg.png" alt="Apple" style="height: 40px;">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Microsoft_logo_%282012%29.svg/2560px-Microsoft_logo_%282012%29.svg.png" alt="Microsoft" style="height: 25px;">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Google_Suite_logo_%282014-2020%29.svg/1200px-Google_Suite_logo_%282014-2020%29.svg.png" alt="Google" style="height: 35px;">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/SAP-Logo.svg/2560px-SAP-Logo.svg.png" alt="SAP" style="height: 30px;">
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <!-- Offer Banner - Moved to categories section -->
+        <div class="offer-banner">
+            <div class="offer-content">
+                <div class="offer-tag">30% OFF</div>
+                <div class="offer-text">Limited Time Offer - Ends in:</div>
+                <div class="countdown">
+                    <div class="countdown-item" id="countdown-hours">00</div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" id="countdown-minutes">00</div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" id="countdown-seconds">00</div>
+                </div>
+            </div>
         </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="section-header fade-in">
-            <h2>Powerful Features Designed for Scale</h2>
-            <p>Our platform combines cutting-edge AI with enterprise-grade infrastructure to deliver unparalleled performance.</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card scroll-animate">
-                <div class="feature-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <h3>Predictive Intelligence</h3>
-                <p>Leverage machine learning models that anticipate market shifts with 92% accuracy, giving you a competitive edge.</p>
-                <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        
+        <h2 class="section-title">OUR <span>CATEGORIES</span></h2>
+        <div class="category-grid">
+            <div class="category-card" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://tse1.mm.bing.net/th/id/OIP.KqXhmpzn2dSgKsPPnyYuVwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3');">
+                <h3>Premium Apps</h3>
+                <p>Get premium versions of your favorite apps</p>
+                <button class="btn-category">View Apps</button>
             </div>
-            <div class="feature-card scroll-animate delay-1">
-                <div class="feature-icon">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <h3>Smart Automation</h3>
-                <p>Automate complex workflows with our no-code AI builder that learns and adapts to your business processes.</p>
-                <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+            <div class="category-card" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://th.bing.com/th/id/R.7e983c5faffc298f174ccf73f8e834ad?rik=opz0cF%2b4QGOPhg&pid=ImgRaw&r=0');">
+                <h3>VPN Services</h3>
+                <p>Secure your internet connection with premium VPNs</p>
+                <button class="btn-category">View VPNs</button>
             </div>
-            <div class="feature-card scroll-animate delay-2">
-                <div class="feature-icon">
-                    <i class="fas fa-chart-network"></i>
-                </div>
-                <h3>Real-Time Analytics</h3>
-                <p>Process millions of data points in seconds with our distributed computing architecture and beautiful dashboards.</p>
-                <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="feature-card scroll-animate">
-                <div class="feature-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Military-Grade Security</h3>
-                <p>SOC 2 Type II certified infrastructure with end-to-end encryption and AI-powered threat detection.</p>
-                <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="feature-card scroll-animate delay-1">
-                <div class="feature-icon">
-                    <i class="fas fa-plug"></i>
-                </div>
-                <h3>Seamless Integrations</h3>
-                <p>Connect with 500+ business tools via our API or pre-built connectors for Salesforce, Shopify, and more.</p>
-                <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="feature-card scroll-animate delay-2">
-                <div class="feature-icon">
-                    <i class="fas fa-headset"></i>
-                </div>
-                <h3>Dedicated Support</h3>
-                <p>24/7 access to our team of AI experts with average response times under 15 minutes for enterprise clients.</p>
-                <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+            <div class="category-card" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://tse2.mm.bing.net/th/id/OIP.ZyeN0Q6OIJVB9g8RpOz0ZwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3');">
+                <h3>Social Media Services</h3>
+                <p>Boost your social media presence</p>
+                <button class="btn-category">View Services</button>
             </div>
         </div>
     </section>
 
-    <!-- Demo Section -->
-    <section class="demo" id="demo">
-        <div class="demo-container">
-            <div class="demo-content">
-                <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
-                    <h2>See HANNIAI in Action</h2>
-                    <p>Watch our 3-minute product tour to see how we can transform your business operations.</p>
+    <!-- Premium Apps Section -->
+    <section class="premium-apps" id="premium-apps">
+        <h2 class="section-title">PREMIUM <span>APPS</span></h2>
+        <div class="app-grid">
+            <!-- App 1 -->
+            <div class="app-card" data-id="app1" data-title="Capcut Pro" data-price="1500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs2VpcYMsT90SfvKG6V-63wtYnSboBdUapag&s" alt="Capcut Pro">
                 </div>
-                <ul style="margin-bottom: 2.5rem;">
-                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
-                        <i class="fas fa-check-circle" style="color: var(--primary);"></i>
-                        <span>No credit card required</span>
-                    </li>
-                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
-                        <i class="fas fa-check-circle" style="color: var(--primary);"></i>
-                        <span>Instant access to demo environment</span>
-                    </li>
-                    <li style="display: flex; align-items: center; gap: 1rem;">
-                        <i class="fas fa-check-circle" style="color: var(--primary);"></i>
-                        <span>Personalized walkthrough available</span>
-                    </li>
-                </ul>
-                <a href="#contact" class="cta-button">Request Personal Demo</a>
-            </div>
-            <div class="demo-image scroll-animate">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Product Demo">
-                <div class="play-button">
-                    <i class="fas fa-play"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="section-header fade-in" style="color: white;">
-            <h2>Proven Results Across Industries</h2>
-            <p>Our clients achieve measurable business outcomes within the first 90 days of implementation.</p>
-        </div>
-        <div class="stats-grid">
-            <div class="stat-item scroll-animate">
-                <h3>4.7x</h3>
-                <p>Average ROI for enterprise clients</p>
-            </div>
-            <div class="stat-item scroll-animate delay-1">
-                <h3>78%</h3>
-                <p>Reduction in operational costs</p>
-            </div>
-            <div class="stat-item scroll-animate delay-2">
-                <h3>92%</h3>
-                <p>Prediction accuracy rate</p>
-            </div>
-            <div class="stat-item scroll-animate delay-3">
-                <h3>24/7</h3>
-                <p>Support availability</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section class="pricing" id="pricing">
-        <div class="section-header fade-in">
-            <h2>Flexible Pricing for Every Business</h2>
-            <p>Start small and scale as you grow. Cancel anytime with 30-day money back guarantee.</p>
-        </div>
-        <div class="pricing-toggle">
-            <div class="toggle-container">
-                <div class="toggle-option active">Monthly</div>
-                <div class="toggle-option">Annual (Save 20%)</div>
-            </div>
-        </div>
-        <div class="pricing-grid">
-            <div class="pricing-card scroll-animate">
-                <h3>Starter</h3>
-                <div class="price">$299<span>/month</span></div>
-                <p>Perfect for small teams getting started with AI</p>
-                <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Up to 10,000 predictions/month</li>
-                    <li><i class="fas fa-check"></i> 3 automation workflows</li>
-                    <li><i class="fas fa-check"></i> Standard analytics</li>
-                    <li><i class="fas fa-check"></i> Email support</li>
-                    <li><i class="fas fa-check"></i> 10 user seats</li>
-                </ul>
-                <a href="#contact" class="cta-button" style="display: block; text-align: center;">Get Started</a>
-            </div>
-            <div class="pricing-card scroll-animate delay-1 popular">
-                <div class="popular-badge">Most Popular</div>
-                <h3>Professional</h3>
-                <div class="price">$899<span>/month</span></div>
-                <p>For growing businesses needing advanced features</p>
-                <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Up to 100,000 predictions/month</li>
-                    <li><i class="fas fa-check"></i> 15 automation workflows</li>
-                    <li><i class="fas fa-check"></i> Advanced analytics</li>
-                    <li><i class="fas fa-check"></i> Priority support</li>
-                    <li><i class="fas fa-check"></i> 25 user seats</li>
-                    <li><i class="fas fa-check"></i> API access</li>
-                </ul>
-                <a href="#contact" class="cta-button" style="display: block; text-align: center;">Get Started</a>
-            </div>
-            <div class="pricing-card scroll-animate delay-2">
-                <h3>Enterprise</h3>
-                <div class="price">Custom</div>
-                <p>For large organizations with complex needs</p>
-                <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Unlimited predictions</li>
-                    <li><i class="fas fa-check"></i> Unlimited workflows</li>
-                    <li><i class="fas fa-check"></i> Premium analytics</li>
-                    <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
-                    <li><i class="fas fa-check"></i> Unlimited user seats</li>
-                    <li><i class="fas fa-check"></i> Custom integrations</li>
-                    <li><i class="fas fa-check"></i> SLA guarantees</li>
-                </ul>
-                <a href="#contact" class="cta-button" style="display: block; text-align: center;">Contact Sales</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <div class="section-header fade-in">
-            <h2>What Our Clients Say</h2>
-            <p>Don't just take our word for it. Here's what industry leaders say about HANNIAI.</p>
-        </div>
-        <div class="testimonial-grid">
-            <div class="testimonial-card scroll-animate">
-                <div class="testimonial-content">
-                    "Implementing HANNIAI was a game-changer for our operations. We automated 85% of our manual processes and saw a 300% ROI in the first year. Their predictive analytics helped us anticipate market shifts before competitors."
-                </div>
-                <div class="testimonial-author">
-                    <div class="author-avatar">
-                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                <div class="app-details">
+                    <h3>Capcut Pro</h3>
+                    <div class="price-container">
+                        <span class="original-price">2143PKR</span>
+                        <span class="discounted-price">1500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
                     </div>
-                    <div class="author-info">
-                        <h4>Sarah Johnson</h4>
-                        <p>COO, TechForward Inc.</p>
-                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
                 </div>
             </div>
-            <div class="testimonial-card scroll-animate delay-1">
-                <div class="testimonial-content">
-                    "As a Fortune 500 company, we evaluated dozens of AI platforms. HANNIAI stood out for its enterprise-grade security, scalability, and exceptional customer support. The implementation was seamless with their dedicated team."
+            
+            <!-- App 2 -->
+            <div class="app-card" data-id="app2" data-title="Canva Pro" data-price="250">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpqagKqMEAYfajhHl67Xt_NITxxvJmhUjCtg&s" alt="Canva Pro">
                 </div>
-                <div class="testimonial-author">
-                    <div class="author-avatar">
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                <div class="app-details">
+                    <h3>Canva Pro</h3>
+                    <div class="price-container">
+                        <span class="original-price">357PKR</span>
+                        <span class="discounted-price">250PKR</span>
+                        <span class="discount-badge">30% OFF</span>
                     </div>
-                    <div class="author-info">
-                        <h4>Michael Chen</h4>
-                        <p>Director of AI, Global Retail Corp</p>
-                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
                 </div>
             </div>
-            <div class="testimonial-card scroll-animate delay-2">
-                <div class="testimonial-content">
-                    "The automation features alone saved us over $2M annually in operational costs. What impressed me most was how quickly we saw results - within 30 days of implementation. Their platform is incredibly intuitive yet powerful."
+            
+            <!-- App 3 -->
+            <div class="app-card" data-id="app3" data-title="Youtube Pro" data-price="350">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW6i55JlZERhJXLCzwqezFIbdEkGyM3HUA0A&s" alt="Youtube Pro">
                 </div>
-                <div class="testimonial-author">
-                    <div class="author-avatar">
-                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma Rodriguez">
+                <div class="app-details">
+                    <h3>Youtube Pro</h3>
+                    <div class="price-container">
+                        <span class="original-price">500PKR</span>
+                        <span class="discounted-price">350PKR</span>
+                        <span class="discount-badge">30% OFF</span>
                     </div>
-                    <div class="author-info">
-                        <h4>Emma Rodriguez</h4>
-                        <p>VP Operations, FinServ Solutions</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- App 4 -->
+            <div class="app-card" data-id="app4" data-title="Spotify Pro" data-price="1500">
+                <div class="app-image">
+                    <img src="https://spotiffyapk.com/wp-content/uploads/2025/05/Spotify-Premium-APK-Logo.webp" alt="Spotify Pro">
+                </div>
+                <div class="app-details">
+                    <h3>Spotify Pro</h3>
+                    <div class="price-container">
+                        <span class="original-price">2143PKR</span>
+                        <span class="discounted-price">1500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
                     </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- App 5 -->
+            <div class="app-card" data-id="app5" data-title="Netflix Pro" data-price="600">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV8x8Smbp4lIacRS7RpkTo-3ODdoS98kFyUw&s" alt="Netflix Pro">
+                </div>
+                <div class="app-details">
+                    <h3>Netflix Pro</h3>
+                    <div class="price-container">
+                        <span class="original-price">857PKR</span>
+                        <span class="discounted-price">600PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- App 6 -->
+            <div class="app-card" data-id="app6" data-title="Prime Video" data-price="250">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEAHgv7k8XfGZHznPKMu9-YQ3djUn1-Da1Q&s" alt="Prime Video">
+                </div>
+                <div class="app-details">
+                    <h3>Prime Video</h3>
+                    <div class="price-container">
+                        <span class="original-price">357PKR</span>
+                        <span class="discounted-price">250PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- App 7 -->
+            <div class="app-card" data-id="app7" data-title="Hotflix" data-price="750">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjCl7faWnecAYl4gPWIZqOJRtry-GTzBCwIg&s" alt="Hotflix">
+                </div>
+                <div class="app-details">
+                    <h3>Hotflix</h3>
+                    <div class="price-container">
+                        <span class="original-price">1071PKR</span>
+                        <span class="discounted-price">750PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- App 8 -->
+            <div class="app-card" data-id="app8" data-title="Apple Music" data-price="3800">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCILiYSmQG4bavERxrdjOyAfH2CdF3ipqazw&s" alt="Apple Music">
+                </div>
+                <div class="app-details">
+                    <h3>Apple Music</h3>
+                    <div class="price-container">
+                        <span class="original-price">5429PKR</span>
+                        <span class="discounted-price">3800PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- App 9 -->
+            <div class="app-card" data-id="app9" data-title="Apple TV" data-price="3800">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyWIgU4hvxUZK7PZMNR5an1lCwtwPKZB4YGQ&s" alt="Apple TV">
+                </div>
+                <div class="app-details">
+                    <h3>Apple TV</h3>
+                    <div class="price-container">
+                        <span class="original-price">5429PKR</span>
+                        <span class="discounted-price">3800PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta" id="contact">
-        <div class="cta-content">
-            <div class="section-header fade-in" style="color: white;">
-                <h2>Ready to Transform Your Business?</h2>
-                <p>Join thousands of enterprises leveraging AI to drive growth and efficiency. Start your 30-day free trial today.</p>
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+        <h2 class="section-title">PREMIUM <span>TOOLS</span></h2>
+        <div class="app-grid">
+            <!-- Tool 1 -->
+            <div class="app-card" data-id="tool1" data-title="CHAT GPT PVT" data-price="1900">
+                <div class="app-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/ChatGPT_logo.svg/1200px-ChatGPT_logo.svg.png" alt="CHAT GPT PVT">
+                </div>
+                <div class="app-details">
+                    <h3>CHAT GPT PVT</h3>
+                    <div class="price-container">
+                        <span class="original-price">2714PKR</span>
+                        <span class="discounted-price">1900PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
             </div>
-            <div class="cta-form fade-in delay-1">
-                <input type="email" placeholder="Enter your work email">
-                <button type="button" id="ctaButton">Get Started</button>
+            
+            <!-- Tool 2 -->
+            <div class="app-card" data-id="tool2" data-title="Grammarly" data-price="700">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8y6wi5Tg40IDq9eMNJuPOKcuw8FGNKloTiw&s" alt="Grammarly">
+                </div>
+                <div class="app-details">
+                    <h3>Grammarly</h3>
+                    <div class="price-container">
+                        <span class="original-price">1000PKR</span>
+                        <span class="discounted-price">700PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
             </div>
-            <p style="margin-top: 1.5rem; opacity: 0.8;">No credit card required · 30-day free trial · Cancel anytime</p>
+            
+            <!-- Tool 3 -->
+            <div class="app-card" data-id="tool3" data-title="Quillbot" data-price="600">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI5E9A31t0HK9G3xZ-QWF0_l7mkM872a3PlQ&s" alt="Quillbot">
+                </div>
+                <div class="app-details">
+                    <h3>Quillbot</h3>
+                    <div class="price-container">
+                        <span class="original-price">857PKR</span>
+                        <span class="discounted-price">600PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- Tool 4 -->
+            <div class="app-card" data-id="tool4" data-title="Freepik" data-price="1400">
+                <div class="app-image">
+                    <img src="https://images.seeklogo.com/logo-png/40/1/freepik-logo-png_seeklogo-406311.png" alt="Freepik">
+                </div>
+                <div class="app-details">
+                    <h3>Freepik</h3>
+                    <div class="price-container">
+                        <span class="original-price">2000PKR</span>
+                        <span class="discounted-price">1400PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- Tool 5 -->
+            <div class="app-card" data-id="tool5" data-title="Filmora PC" data-price="4000">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT78efrn6gFajNjGBEOf6HDfAE48NcrmwAIqw&s" alt="Filmora PC">
+                </div>
+                <div class="app-details">
+                    <h3>Filmora PC</h3>
+                    <div class="price-container">
+                        <span class="original-price">5714PKR</span>
+                        <span class="discounted-price">4000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="faq">
-        <div class="section-header fade-in">
-            <h2>Frequently Asked Questions</h2>
-            <p>Everything you need to know about HANNIAI. Can't find an answer? Contact our team.</p>
+    <!-- VPNs Section -->
+    <section class="vpns" id="vpns">
+        <h2 class="section-title">PREMIUM <span>VPNs</span></h2>
+        <div class="app-grid">
+            <!-- VPN 1 -->
+            <div class="app-card" data-id="vpn1" data-title="Express VPN" data-price="1000">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqhbWyQYlMqtyBpforqHJtCKefrJQo2yMm0g&s" alt="Express VPN">
+                </div>
+                <div class="app-details">
+                    <h3>Express VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1429PKR</span>
+                        <span class="discounted-price">1000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 2 -->
+            <div class="app-card" data-id="vpn2" data-title="Express VPN PC KEY" data-price="1400">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqhbWyQYlMqtyBpforqHJtCKefrJQo2yMm0g&s" alt="Express VPN PC KEY">
+                </div>
+                <div class="app-details">
+                    <h3>Express VPN PC KEY</h3>
+                    <div class="price-container">
+                        <span class="original-price">2000PKR</span>
+                        <span class="discounted-price">1400PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 3 -->
+            <div class="app-card" data-id="vpn3" data-title="HMA VPN" data-price="800">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8OC6G0rvkYcrSl-xd1MXVvcAHUehSGlNrDw&s" alt="HMA VPN">
+                </div>
+                <div class="app-details">
+                    <h3>HMA VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1143PKR</span>
+                        <span class="discounted-price">800PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 4 -->
+            <div class="app-card" data-id="vpn4" data-title="HAMA VPN PC KEY" data-price="1100">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8OC6G0rvkYcrSl-xd1MXVvcAHUehSGlNrDw&s" alt="HAMA VPN PC KEY">
+                </div>
+                <div class="app-details">
+                    <h3>HAMA VPN PC KEY</h3>
+                    <div class="price-container">
+                        <span class="original-price">1571PKR</span>
+                        <span class="discounted-price">1100PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 5 -->
+            <div class="app-card" data-id="vpn5" data-title="PROTON VPN" data-price="900">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMux1dIqipWRrhPHD9W_WpEcIOHn6GWnRSkg&s" alt="PROTON VPN">
+                </div>
+                <div class="app-details">
+                    <h3>PROTON VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1286PKR</span>
+                        <span class="discounted-price">900PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 6 -->
+            <div class="app-card" data-id="vpn6" data-title="WIND SCRIBE" data-price="700">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS_GODDjWHkkE5shaUEK8_VEQFTuOZumXeLZu_WRmw4pq5sCcr8Cc5-vOJmG5yFL3Wsgg&usqp=CAU" alt="WIND SCRIBE">
+                </div>
+                <div class="app-details">
+                    <h3>WIND SCRIBE</h3>
+                    <div class="price-container">
+                        <span class="original-price">1000PKR</span>
+                        <span class="discounted-price">700PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 7 -->
+            <div class="app-card" data-id="vpn7" data-title="NORD VPN" data-price="700">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBP5_Na_oPz7p1qYlduJS5jjeshl0cZ8Xz6A&s" alt="NORD VPN">
+                </div>
+                <div class="app-details">
+                    <h3>NORD VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1000PKR</span>
+                        <span class="discounted-price">700PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 8 -->
+            <div class="app-card" data-id="vpn8" data-title="NORTON VPN" data-price="900">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy3v4YjDiZ1CYGco5-LdzxNuxSDBnV28Nfdg&s" alt="NORTON VPN">
+                </div>
+                <div class="app-details">
+                    <h3>NORTON VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1286PKR</span>
+                        <span class="discounted-price">900PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 9 -->
+            <div class="app-card" data-id="vpn9" data-title="CYBER GHOST" data-price="600">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7OVKexwiii2foQ25ww-rdU9PRHZbJ2dPPqw&s" alt="CYBER GHOST">
+                </div>
+                <div class="app-details">
+                    <h3>CYBER GHOST</h3>
+                    <div class="price-container">
+                        <span class="original-price">857PKR</span>
+                        <span class="discounted-price">600PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 10 -->
+            <div class="app-card" data-id="vpn10" data-title="HOLA VPN" data-price="900">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSayzIC4bUgDwOCf_OEtCd0LIVis43Kn8yL4w&s" alt="HOLA VPN">
+                </div>
+                <div class="app-details">
+                    <h3>HOLA VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1286PKR</span>
+                        <span class="discounted-price">900PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 11 -->
+            <div class="app-card" data-id="vpn11" data-title="SURF SHARK" data-price="700">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgFwfjbHC6Q9KKIDaUDgCJuvG40wU1T8Pcag&s" alt="SURF SHARK">
+                </div>
+                <div class="app-details">
+                    <h3>SURF SHARK</h3>
+                    <div class="price-container">
+                        <span class="original-price">1000PKR</span>
+                        <span class="discounted-price">700PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 12 -->
+            <div class="app-card" data-id="vpn12" data-title="IP VANISH" data-price="500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlBEmLEdkOVatqJVg82ur1vz6zZ2gQ7vjJ9A&s" alt="IP VANISH">
+                </div>
+                <div class="app-details">
+                    <h3>IP VANISH</h3>
+                    <div class="price-container">
+                        <span class="original-price">714PKR</span>
+                        <span class="discounted-price">500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 13 -->
+            <div class="app-card" data-id="vpn13" data-title="PIA VPN" data-price="900">
+                <div class="app-image">
+                    <img src="https://files.raycast.com/vok6ir7gv00pyosrsv08z9eg3qt8" alt="PIA VPN">
+                </div>
+                <div class="app-details">
+                    <h3>PIA VPN</h3>
+                    <div class="price-container">
+                        <span class="original-price">1286PKR</span>
+                        <span class="discounted-price">900PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- VPN 14 -->
+            <div class="app-card" data-id="vpn14" data-title="HOTSPOT SHIELD" data-price="650">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfZz_sXn0M4HVN0q9p85H4YS_zaTzbyITh9g&s" alt="HOTSPOT SHIELD">
+                </div>
+                <div class="app-details">
+                    <h3>HOTSPOT SHIELD</h3>
+                    <div class="price-container">
+                        <span class="original-price">929PKR</span>
+                        <span class="discounted-price">650PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
         </div>
-        <div class="faq-container">
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What makes HANNIAI different from other AI platforms?</span>
-                    <i class="fas fa-plus"></i>
+    </section>
+
+    <!-- IPTV Services Section -->
+    <section class="iptv" id="iptv">
+        <h2 class="section-title">PREMIUM <span>IPTV SERVICES</span></h2>
+        <div class="app-grid">
+            <!-- IPTV 1 -->
+            <div class="app-card" data-id="iptv1" data-title="Rolex TV" data-price="500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA9nqA1rea3TsEdskMAf5YRy66MCxcjb5Fcg&s" alt="Rolex TV">
                 </div>
-                <div class="faq-answer">
-                    <p>HANNIAI combines enterprise-grade security with cutting-edge machine learning models that are specifically tuned for business applications. Unlike generic AI platforms, we focus on delivering measurable business outcomes with our industry-specific solutions, dedicated support, and seamless integration capabilities.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>How long does implementation typically take?</span>
-                    <i class="fas fa-plus"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>Most clients are up and running within 2-3 days for standard implementations. Our enterprise deployments typically take 2-4 weeks depending on complexity and integration requirements. We provide a dedicated implementation specialist to ensure a smooth onboarding process.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What kind of support do you offer?</span>
-                    <i class="fas fa-plus"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>All plans include email support with response times under 4 hours for critical issues. Professional and Enterprise plans include 24/7 phone support, dedicated account managers, and SLAs for response times. Our enterprise clients receive a named Customer Success Manager and quarterly business reviews.</p>
+                <div class="app-details">
+                    <h3>Rolex TV</h3>
+                    <div class="price-container">
+                        <span class="original-price">714PKR</span>
+                        <span class="discounted-price">500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
                 </div>
             </div>
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Is my data secure with HANNIAI?</span>
-                    <i class="fas fa-plus"></i>
+            
+            <!-- IPTV 2 -->
+            <div class="app-card" data-id="iptv2" data-title="Bos TV" data-price="500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBh-hqJkH3Lrt-9e_xIEc2w_jIK6t780bMEg&s" alt="Bos TV">
                 </div>
-                <div class="faq-answer">
-                    <p>Security is our top priority. We're SOC 2 Type II certified with end-to-end encryption, role-based access controls, and regular third-party audits. Data is stored in geographically redundant AWS data centers with 99.99% uptime SLA. Enterprise clients can choose dedicated single-tenant deployments for additional isolation.</p>
+                <div class="app-details">
+                    <h3>Bos TV</h3>
+                    <div class="price-container">
+                        <span class="original-price">714PKR</span>
+                        <span class="discounted-price">500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
                 </div>
+            </div>
+            
+            <!-- IPTV 3 -->
+            <div class="app-card" data-id="iptv3" data-title="Zain TV" data-price="700">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiMMjS7GMbOEObTShNfGQWzihz22dDBpULjQ&s" alt="Zain TV">
+                </div>
+                <div class="app-details">
+                    <h3>Zain TV</h3>
+                    <div class="price-container">
+                        <span class="original-price">1000PKR</span>
+                        <span class="discounted-price">700PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- IPTV 4 -->
+            <div class="app-card" data-id="iptv4" data-title="Trex" data-price="1100">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhbybcHQ0JHsXm6LsLcTGCwCh_DyECu1IzAQ&s" alt="Trex">
+                </div>
+                <div class="app-details">
+                    <h3>Trex</h3>
+                    <div class="price-container">
+                        <span class="original-price">1571PKR</span>
+                        <span class="discounted-price">1100PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proxies & RDP Section -->
+    <section class="proxies-rdp" id="proxies-rdp">
+        <h2 class="section-title">PROXIES & <span>RDP</span></h2>
+        <div class="app-grid">
+            <!-- Proxy 1 -->
+            <div class="app-card" data-id="proxy1" data-title="Proxies" data-price="5000">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyrwumX6HCxFSvxIVGfo0XXrhw5DWEX8GZ4A&s" alt="Proxies">
+                </div>
+                <div class="app-details">
+                    <h3>Proxies</h3>
+                    <div class="price-container">
+                        <span class="original-price">7143PKR</span>
+                        <span class="discounted-price">5000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- RDP 1 -->
+            <div class="app-card" data-id="rdp1" data-title="RDP" data-price="1500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcH8BjRAY7Px9398mgUej0YU7sG0jdJbogmA&s" alt="RDP">
+                </div>
+                <div class="app-details">
+                    <h3>RDP</h3>
+                    <div class="price-container">
+                        <span class="original-price">2143PKR</span>
+                        <span class="discounted-price">1500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TikTok Services Section -->
+    <section class="tiktok-services" id="tiktok-services">
+        <h2 class="section-title">TIKTOK <span>SERVICES</span></h2>
+        <div class="app-grid">
+            <!-- TikTok Service 1 -->
+            <div class="app-card" data-id="tiktok1" data-title="TikTok Followers" data-price="1200">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlEQ3vNBk6FXAX1oFLF_DMs3kbmUoOqx9QIg&s" alt="TikTok Followers">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok Followers</h3>
+                    <div class="price-container">
+                        <span class="original-price">1714PKR</span>
+                        <span class="discounted-price">1200PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- TikTok Service 2 -->
+            <div class="app-card" data-id="tiktok2" data-title="TikTok Likes" data-price="1200">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk-jaWdL_F8N6T9OpDv1QjrPAWGovx6bKZzw&s" alt="TikTok Likes">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok Likes</h3>
+                    <div class="price-container">
+                        <span class="original-price">1714PKR</span>
+                        <span class="discounted-price">1200PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- TikTok Service 3 -->
+            <div class="app-card" data-id="tiktok3" data-title="TikTok Views" data-price="1200">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9GmNtRJB9hHgoAF2zCM8WZukQzHNIUyMaLw&s" alt="TikTok Views">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok Views</h3>
+                    <div class="price-container">
+                        <span class="original-price">1714PKR</span>
+                        <span class="discounted-price">1200PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- TikTok Service 4 -->
+            <div class="app-card" data-id="tiktok4" data-title="TikTok Shares & Saves" data-price="120">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9GmNtRJB9hHgoAF2zCM8WZukQzHNIUyMaLw&s" alt="TikTok Shares & Saves">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok Shares & Saves</h3>
+                    <div class="price-container">
+                        <span class="original-price">171PKR</span>
+                        <span class="discounted-price">120PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>1k saves and Shares</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- TikTok Service 5 -->
+            <div class="app-card" data-id="tiktok5" data-title="TikTok Comments" data-price="1500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSve7OpSDf0HRKYqtELq7z3xUzMuX1rK5pnaw&s" alt="TikTok Comments">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok Comments</h3>
+                    <div class="price-container">
+                        <span class="original-price">2143PKR</span>
+                        <span class="discounted-price">1500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>1k Custom Comments</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- TikTok Service 6 -->
+            <div class="app-card" data-id="tiktok6" data-title="TikTok UK Account" data-price="750">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_gZ3PDUlFIWnPoQ6sWSbPp8vkIbcwvRhe6w&s" alt="TikTok UK Account">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok UK Account</h3>
+                    <div class="price-container">
+                        <span class="original-price">1071PKR</span>
+                        <span class="discounted-price">750PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- TikTok Service 7 -->
+            <div class="app-card" data-id="tiktok7" data-title="TikTok Premium Bundle" data-price="5000">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShfOK4kWzmIALaJUxVK5ucDb5URHvQK8_Hkg&s" alt="TikTok Premium Bundle">
+                </div>
+                <div class="app-details">
+                    <h3>TikTok Premium Bundle</h3>
+                    <div class="price-container">
+                        <span class="original-price">7143PKR</span>
+                        <span class="discounted-price">5000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Services Section -->
+    <section class="youtube-services" id="youtube-services">
+        <h2 class="section-title">YOUTUBE <span>SERVICES</span></h2>
+        <div class="app-grid">
+            <!-- YouTube Service 1 -->
+            <div class="app-card" data-id="youtube1" data-title="YouTube Subscribers" data-price="2200">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfPjXDf05OD8FrX3UOrvgTUGnmDe33dTvG6w&s" alt="YouTube Subscribers">
+                </div>
+                <div class="app-details">
+                    <h3>YouTube Subscribers</h3>
+                    <div class="price-container">
+                        <span class="original-price">3143PKR</span>
+                        <span class="discounted-price">2200PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>Non Drop Organic Subscribers</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- YouTube Service 2 -->
+            <div class="app-card" data-id="youtube2" data-title="YouTube Views" data-price="400">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLBzPVIwxvr7vnJglwWiFiXmVYoW5wsx_Vmw&s" alt="YouTube Views">
+                </div>
+                <div class="app-details">
+                    <h3>YouTube Views</h3>
+                    <div class="price-container">
+                        <span class="original-price">571PKR</span>
+                        <span class="discounted-price">400PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- YouTube Service 3 -->
+            <div class="app-card" data-id="youtube3" data-title="YouTube Watch Time" data-price="5500">
+                <div class="app-image">
+                    <img src="https://www.promisemedia.com/wp-content/uploads/2018/11/youtube_watch_time.jpg" alt="YouTube Watch Time">
+                </div>
+                <div class="app-details">
+                    <h3>YouTube Watch Time</h3>
+                    <div class="price-container">
+                        <span class="original-price">7857PKR</span>
+                        <span class="discounted-price">5500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- YouTube Service 4 -->
+            <div class="app-card" data-id="youtube4" data-title="YouTube Proper SEO Bundle" data-price="5000">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqzlacpr0D7Aq7cs8Z3Bp-zjA0BkvwCSDsBQ&s" alt="YouTube Proper SEO Bundle">
+                </div>
+                <div class="app-details">
+                    <h3>YouTube Proper SEO Bundle</h3>
+                    <p class="app-description">Includes YouTube Logo, Banner, Full SEO to rank your channel</p>
+                    <div class="price-container">
+                        <span class="original-price">7143PKR</span>
+                        <span class="discounted-price">5000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facebook Services Section -->
+    <section class="facebook-services" id="facebook-services">
+        <h2 class="section-title">FACEBOOK <span>SERVICES</span></h2>
+        <div class="app-grid">
+            <!-- Facebook Service 1 -->
+            <div class="app-card" data-id="facebook1" data-title="Facebook Followers" data-price="500">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWICpqFjA41HTGjEhktOFM9iSAphCS831zAw&s" alt="Facebook Followers">
+                </div>
+                <div class="app-details">
+                    <h3>Facebook Followers</h3>
+                    <div class="price-container">
+                        <span class="original-price">714PKR</span>
+                        <span class="discounted-price">500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>1K Followers Non Drop</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- Facebook Service 2 -->
+            <div class="app-card" data-id="facebook2" data-title="Facebook Likes" data-price="2000">
+                <div class="app-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyr5yrpBCrRjiZjHqgvtqQf2QPBD2CTCCL1Q&s" alt="Facebook Likes">
+                </div>
+                <div class="app-details">
+                    <h3>Facebook Likes</h3>
+                    <div class="price-container">
+                        <span class="original-price">2857PKR</span>
+                        <span class="discounted-price">2000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>1K Likes Organic</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- Facebook Service 3 -->
+            <div class="app-card" data-id="facebook3" data-title="Facebook Views" data-price="400">
+                <div class="app-image">
+                    <img src="https://i1.sndcdn.com/artworks-jgSDy8BEEluPPThm-rpDSKA-t1080x1080.jpg" alt="Facebook Views">
+                </div>
+                <div class="app-details">
+                    <h3>Facebook Views</h3>
+                    <div class="price-container">
+                        <span class="original-price">571PKR</span>
+                        <span class="discounted-price">400PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Services Section -->
+    <section class="instagram-services" id="instagram-services">
+        <h2 class="section-title">INSTAGRAM <span>SERVICES</span></h2>
+        <div class="app-grid">
+            <!-- Instagram Service 1 -->
+            <div class="app-card" data-id="instagram1" data-title="Instagram Followers" data-price="500">
+                <div class="app-image">
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2022/2/QI/CX/FE/98850797/instagram-followers-500x500.jpg" alt="Instagram Followers">
+                </div>
+                <div class="app-details">
+                    <h3>Instagram Followers</h3>
+                    <div class="price-container">
+                        <span class="original-price">714PKR</span>
+                        <span class="discounted-price">500PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>1K Followers Non Drop</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- Instagram Service 2 -->
+            <div class="app-card" data-id="instagram2" data-title="Instagram Likes" data-price="2000">
+                <div class="app-image">
+                    <img src="https://miro.medium.com/v2/resize:fit:1200/1*LZKAmnCIcTlOK0JR9KZnPw.jpeg" alt="Instagram Likes">
+                </div>
+                <div class="app-details">
+                    <h3>Instagram Likes</h3>
+                    <div class="price-container">
+                        <span class="original-price">2857PKR</span>
+                        <span class="discounted-price">2000PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <p>1K Likes Organic</p>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            
+            <!-- Instagram Service 3 -->
+            <div class="app-card" data-id="instagram3" data-title="Instagram Views" data-price="400">
+                <div class="app-image">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.xA_2ydj4RlukoITL6yJmkwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Instagram Views">
+                </div>
+                <div class="app-details">
+                    <h3>Instagram Views</h3>
+                    <div class="price-container">
+                        <span class="original-price">571PKR</span>
+                        <span class="discounted-price">400PKR</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <button class="btn-add-to-cart-app">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <div class="newsletter-content">
+                <h2>JOIN OUR <span>NEWSLETTER</span></h2>
+                <p>Get exclusive discounts and updates directly to your inbox</p>
+            </div>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button class="btn-subscribe">Subscribe</button>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3>HANNIAI</h3>
-                <p>Enterprise-grade AI solutions for modern businesses. Accelerate growth, automate operations, and gain competitive advantage.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-github"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="neon-logo">
+                    <span class="neon-text">GROWZIO</span>
+                    <span class="neon-border"></span>
+                </div>
+                <span class="logo-subtext">STORE</span>
+                <p>Premium apps and services for professionals and enthusiasts</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="links-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#premium-apps">Premium Apps</a></li>
+                        <li><a href="#tools">Premium Tools</a></li>
+                        <li><a href="#vpns">VPN Services</a></li>
+                        <li><a href="#iptv">IPTV Services</a></li>
+                        <li><a href="#proxies-rdp">Proxies & RDP</a></li>
+                        <li><a href="#tiktok-services">TikTok Services</a></li>
+                        <li><a href="#youtube-services">YouTube Services</a></li>
+                        <li><a href="#facebook-services">Facebook Services</a></li>
+                        <li><a href="#instagram-services">Instagram Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="links-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Affiliates</a></li>
+                        <li><a href="#footer">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="links-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="footer-col">
-                <h3>Product</h3>
-                <ul>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#solutions">Solutions</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#demo">Demo</a></li>
-                    <li><a href="#">Integrations</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Resources</h3>
-                <ul>
-                    <li><a href="#">Documentation</a></li>
-                    <li><a href="#">API Reference</a></li>
-                    <li><a href="#">Case Studies</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Webinars</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Company</h3>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Press</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Partners</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Legal</h3>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Security</a></li>
-                    <li><a href="#">GDPR</a></li>
-                    <li><a href="#">CCPA</a></li>
-                </ul>
-            </div>
         </div>
+        
         <div class="footer-bottom">
-            <p>&copy; 2023 LumosAI Technologies Inc. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Growzio Store. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <span class="close-modal">&times;</span>
+            <h2>Complete Your Payment</h2>
+            
+            <div class="payment-tabs">
+                <div class="payment-tab active" data-tab="jazzcash">JazzCash</div>
+                <div class="payment-tab" data-tab="easypaisa">EasyPaisa</div>
+                <div class="payment-tab" data-tab="binance">Binance</div>
+            </div>
+            
+            <!-- JazzCash Payment Method -->
+            <div class="payment-method active" id="jazzcash-method">
+                <div class="payment-info">
+                    <p>Please send the payment to the following JazzCash number:</p>
+                    <p><strong>JazzCash Number: +92325478732</strong></p>
+                    <p><strong>Account Name: khairunnisa</strong></p>
+                </div>
+                <div class="payment-instructions">
+                    <p>After making the payment, please send the transaction details to our WhatsApp support.</p>
+                </div>
+                <button class="btn-confirm-payment" data-method="jazzcash">I've Made the Payment</button>
+            </div>
+            
+            <!-- EasyPaisa Payment Method -->
+            <div class="payment-method" id="easypaisa-method">
+                <div class="payment-info">
+                    <p>Please send the payment to the following EasyPaisa number:</p>
+                    <p><strong>EasyPaisa Number: +923325982480</strong></p>
+                    <p><strong>Account Name: Khairunisa</strong></p>
+                </div>
+                <div class="payment-instructions">
+                    <p>After making the payment, please send the transaction details to our WhatsApp support.</p>
+                </div>
+                <button class="btn-confirm-payment" data-method="easypaisa">I've Made the Payment</button>
+            </div>
+            
+            <!-- Binance Payment Method -->
+            <div class="payment-method" id="binance-method">
+                <div class="payment-info">
+                    <p>Please send the payment to the following Binance Pay ID:</p>
+                    <p><strong>Binance Pay ID: 949995586</strong></p>
+                </div>
+                <div class="payment-instructions">
+                    <p>After making the payment, please send the transaction details to our WhatsApp support.</p>
+                </div>
+                <button class="btn-confirm-payment" data-method="binance">I've Made the Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">0.00PKR</span>
+            </div>
+            <button class="btn-checkout">Proceed to Payment</button>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
     <script>
-        // Mobile Menu Toggle
-        document.getElementById('mobileMenu').addEventListener('click', function() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        });
-
-        // Smooth Scroll for Anchor Links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
+        document.addEventListener('DOMContentLoaded', function() {
+            // Countdown timer for the offer
+            function updateCountdown() {
+                // Set the end time for the offer (24 hours from now)
+                const now = new Date();
+                const endTime = new Date(now.getTime() + 24 * 60 * 60 * 1000);
                 
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    document.getElementById('navLinks').classList.remove('active');
-                }
-            });
-        });
-
-        // FAQ Accordion
-        document.querySelectorAll('.faq-item').forEach(item => {
-            const question = item.querySelector('.faq-question');
-            question.addEventListener('click', () => {
-                item.classList.toggle('active');
-                const icon = question.querySelector('i');
-                icon.classList.toggle('fa-plus');
-                icon.classList.toggle('fa-minus');
-            });
-        });
-
-        // Pricing Toggle
-        document.querySelectorAll('.toggle-option').forEach(option => {
-            option.addEventListener('click', () => {
-                document.querySelector('.toggle-option.active').classList.remove('active');
-                option.classList.add('active');
+                // Calculate the remaining time
+                const diff = endTime - now;
                 
-                // Update pricing display
-                const isAnnual = option.textContent.includes('Annual');
-                const prices = document.querySelectorAll('.price');
+                // Calculate hours, minutes, seconds
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
                 
-                prices.forEach(price => {
-                    if (isAnnual) {
-                        const monthly = parseFloat(price.textContent.replace('$', ''));
-                        const annual = monthly * 12 * 0.8; // 20% discount
-                        price.innerHTML = `$${Math.round(annual)}<span>/year</span>`;
-                    } else {
-                        // Reset to monthly prices
-                        const cards = document.querySelectorAll('.pricing-card');
-                        cards[0].querySelector('.price').innerHTML = '$299<span>/month</span>';
-                        cards[1].querySelector('.price').innerHTML = '$899<span>/month</span>';
-                        cards[2].querySelector('.price').innerHTML = 'Custom';
-                    }
+                // Update the countdown display
+                document.getElementById('countdown-hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('countdown-minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('countdown-seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            // Update the countdown every second
+            updateCountdown();
+            const countdownInterval = setInterval(updateCountdown, 1000);
+
+            // Modal functionality
+            const paymentModal = document.getElementById('paymentModal');
+            const closeModals = document.querySelectorAll('.close-modal');
+            
+            // Cart functionality
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartSidebar = document.querySelector('.cart-sidebar');
+            const closeCart = document.querySelector('.close-cart');
+            const cartOverlay = document.querySelector('.cart-overlay');
+            const addToCartAppBtns = document.querySelectorAll('.btn-add-to-cart-app');
+            const cartItemsContainer = document.querySelector('.cart-items');
+            const cartCount = document.querySelector('.cart-count');
+            const cartTotal = document.querySelector('.total-amount');
+            const checkoutBtn = document.querySelector('.btn-checkout');
+            
+            // Payment functionality
+            const paymentTabs = document.querySelectorAll('.payment-tab');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const confirmPaymentBtns = document.querySelectorAll('.btn-confirm-payment');
+            
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const searchResults = document.getElementById('search-results');
+            
+            // Navigation
+            const exploreProductsBtn = document.getElementById('explore-products-btn');
+            
+            let cart = [];
+            
+            // All apps data
+            const allApps = Array.from(document.querySelectorAll('.app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allTools = Array.from(document.querySelectorAll('#tools .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allVpns = Array.from(document.querySelectorAll('#vpns .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allIptv = Array.from(document.querySelectorAll('#iptv .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allProxiesRdp = Array.from(document.querySelectorAll('#proxies-rdp .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allTiktokServices = Array.from(document.querySelectorAll('#tiktok-services .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allYoutubeServices = Array.from(document.querySelectorAll('#youtube-services .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allFacebookServices = Array.from(document.querySelectorAll('#facebook-services .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+
+            const allInstagramServices = Array.from(document.querySelectorAll('#instagram-services .app-card')).map(card => ({
+                id: card.getAttribute('data-id'),
+                title: card.getAttribute('data-title'),
+                price: parseFloat(card.getAttribute('data-price')),
+                image: card.querySelector('img').src
+            }));
+            
+            const allProducts = [...allApps, ...allTools, ...allVpns, ...allIptv, ...allProxiesRdp, ...allTiktokServices, ...allYoutubeServices, ...allFacebookServices, ...allInstagramServices];
+            
+            // Close modals
+            closeModals.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    paymentModal.style.display = 'none';
                 });
             });
-        });
-
-        // Navbar Scroll Effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
+            
+            // Cart toggle
+            cartIcon.addEventListener('click', function() {
+                cartSidebar.style.right = '0';
+                cartOverlay.style.display = 'block';
+            });
+            
+            closeCart.addEventListener('click', function() {
+                cartSidebar.style.right = '-400px';
+                cartOverlay.style.display = 'none';
+            });
+            
+            cartOverlay.addEventListener('click', function() {
+                cartSidebar.style.right = '-400px';
+                cartOverlay.style.display = 'none';
+            });
+            
+            // Add to cart functionality for apps
+            addToCartAppBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const appCard = this.closest('.app-card');
+                    const appId = appCard.getAttribute('data-id');
+                    const appTitle = appCard.getAttribute('data-title');
+                    const appPrice = parseFloat(appCard.getAttribute('data-price'));
+                    const appImage = appCard.querySelector('img').src;
+                    
+                    // Check if app already in cart
+                    const existingItem = cart.find(item => item.id === appId);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            id: appId,
+                            title: appTitle,
+                            price: appPrice,
+                            image: appImage,
+                            quantity: 1
+                        });
+                    }
+                    
+                    updateCart();
+                    
+                    // Add animation to cart icon
+                    cartIcon.classList.add('animate');
+                    setTimeout(() => {
+                        cartIcon.classList.remove('animate');
+                    }, 500);
+                });
+            });
+            
+            // Update cart UI
+            function updateCart() {
+                // Update cart count
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                
+                // Update cart items
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Your cart is empty</p>
+                        </div>
+                    `;
+                    cartTotal.textContent = '0.00PKR';
+                } else {
+                    let total = 0;
+                    
+                    cart.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'cart-item';
+                        cartItem.innerHTML = `
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.title}">
+                            </div>
+                            <div class="cart-item-details">
+                                <h4>${item.title}</h4>
+                                <div class="cart-item-price">${item.price}PKR</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                                </div>
+                            </div>
+                            <button class="remove-item" data-id="${item.id}">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        
+                        cartItemsContainer.appendChild(cartItem);
+                    });
+                    
+                    // Update total
+                    cartTotal.textContent = `${total.toFixed(2)}PKR`;
+                    
+                    // Add event listeners to quantity buttons
+                    document.querySelectorAll('.quantity-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const id = this.getAttribute('data-id');
+                            const item = cart.find(item => item.id === id);
+                            
+                            if (this.classList.contains('minus')) {
+                                if (item.quantity > 1) {
+                                    item.quantity -= 1;
+                                } else {
+                                    cart = cart.filter(item => item.id !== id);
+                                }
+                            } else if (this.classList.contains('plus')) {
+                                item.quantity += 1;
+                            }
+                            
+                            updateCart();
+                        });
+                    });
+                    
+                    // Add event listeners to remove buttons
+                    document.querySelectorAll('.remove-item').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const id = this.getAttribute('data-id');
+                            cart = cart.filter(item => item.id !== id);
+                            updateCart();
+                        });
+                    });
+                }
             }
-        });
-
-        // Scroll Animation Trigger
-        const scrollElements = document.querySelectorAll('.scroll-animate');
-
-        const elementInView = (el) => {
-            const elementTop = el.getBoundingClientRect().top;
-            return elementTop <= (window.innerHeight * 0.75);
-        };
-
-        const displayScrollElement = (element) => {
-            element.classList.add('active');
-        };
-
-        const handleScrollAnimation = () => {
-            scrollElements.forEach((el) => {
-                if (elementInView(el)) {
-                    displayScrollElement(el);
+            
+            // Checkout button - show payment options
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Your cart is empty!');
+                } else {
+                    cartSidebar.style.right = '-400px';
+                    paymentModal.style.display = 'flex';
                 }
             });
-        };
-
-        window.addEventListener('scroll', () => {
-            handleScrollAnimation();
-        });
-
-        // Initial check in case elements are already in view
-        handleScrollAnimation();
-
-        // CTA Button Action
-        document.getElementById('ctaButton').addEventListener('click', function() {
-            const email = document.querySelector('.cta-form input').value;
-            if (email && email.includes('@')) {
-                alert('Thank you! Your 30-day trial has been activated. Check your email for next steps.');
-            } else {
-                alert('Please enter a valid email address.');
-            }
-        });
-
-        // Demo Play Button
-        document.querySelector('.play-button').addEventListener('click', function() {
-            alert('Opening product demo video...');
-            // In a real implementation, this would open a modal with embedded video
+            
+            // Payment tabs functionality
+            paymentTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    paymentTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all payment methods
+                    paymentMethods.forEach(method => method.classList.remove('active'));
+                    // Show the selected payment method
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-method`).classList.add('active');
+                });
+            });
+            
+            // Confirm payment buttons
+            confirmPaymentBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    alert(`Thank you for your payment via ${method.toUpperCase()}! Please send the payment details Like screen shot of the payment to our WhatsApp support.`);
+                    
+                    // Redirect to WhatsApp as requested
+                    window.location.href = "https://wa.me/923170719070";
+                });
+            });
+            
+            // Explore Products button - scroll to featured products
+            exploreProductsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('premium-apps').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm.length === 0) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+                
+                // Filter products based on search term
+                const filteredProducts = allProducts.filter(product => 
+                    product.title.toLowerCase().includes(searchTerm)
+                );
+                
+                // Display results
+                if (filteredProducts.length > 0) {
+                    searchResults.innerHTML = '';
+                    filteredProducts.forEach(product => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        resultItem.innerHTML = `
+                            <h4>${product.title}</h4>
+                            <p>${product.price}PKR</p>
+                        `;
+                        resultItem.addEventListener('click', function() {
+                            // Scroll to the product
+                            const productElement = document.querySelector(`[data-id="${product.id}"]`);
+                            if (productElement) {
+                                productElement.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'center'
+                                });
+                                
+                                // Add highlight effect
+                                productElement.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.5)';
+                                setTimeout(() => {
+                                    productElement.style.boxShadow = '';
+                                }, 2000);
+                            }
+                            
+                            // Close search results
+                            searchResults.classList.remove('active');
+                            searchInput.value = '';
+                        });
+                        searchResults.appendChild(resultItem);
+                    });
+                    searchResults.classList.add('active');
+                } else {
+                    searchResults.innerHTML = '<div class="search-result-item"><p>No products found</p></div>';
+                    searchResults.classList.add('active');
+                }
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.remove('active');
+                }
+            });
+            
+            document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                alert(`Thank you for subscribing with ${email}!`);
+                this.reset();
+            });
+            
+            // Add some animation to product cards on scroll
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.category-card, .app-card').forEach(card => {
+                observer.observe(card);
+            });
         });
     </script>
 </body>
